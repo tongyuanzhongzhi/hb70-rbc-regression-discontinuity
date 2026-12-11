@@ -10,4 +10,9 @@ authors:
 version: 1.0.0
 date-released: "2026-12-11"
 license: MIT
+doi: 10.5281/zenodo.25090656
 repository-code: "https://github.com/tongyuanzhongzhi/hb70-rbc-regression-discontinuity"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25090656
+    description: Zenodo archive of version 1.0.0

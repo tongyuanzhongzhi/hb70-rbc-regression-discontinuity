@@ -58,9 +58,9 @@ A rerun with these versions, this cutoff, this bandwidth, and these seeds is the
 
 ## Citation
 
-Zhensheng Dai. Analysis code: fuzzy regression discontinuity for intensive care red-cell transfusion at hemoglobin 7.0 g/dL. Version 1.0.0. 2026. https://github.com/tongyuanzhongzhi/hb70-rbc-regression-discontinuity
+Zhensheng Dai. Analysis code: fuzzy regression discontinuity for intensive care red-cell transfusion at hemoglobin 7.0 g/dL. Version 1.0.0. 2026. https://doi.org/10.5281/zenodo.25090656
 
-The Zenodo DOI is recorded in `CITATION.cff` when the archive is published.
+The same files are at https://github.com/tongyuanzhongzhi/hb70-rbc-regression-discontinuity.
 
 ## License
 
