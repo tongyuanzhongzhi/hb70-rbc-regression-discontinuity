@@ -127,6 +127,7 @@ def figure_rd() -> None:
     ax.set_xlim(5.95, 8.05)
     ax.set_xlabel("Laboratory hemoglobin, g/dL", fontsize=9)
     ax.set_ylabel("Intensive care stays", fontsize=9)
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda value, _pos: f"{int(value):,}"))
     ax.tick_params(labelsize=8)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
