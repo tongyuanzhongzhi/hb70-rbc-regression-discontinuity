@@ -124,7 +124,7 @@ def figure_rd() -> None:
     fig, ax = plt.subplots(figsize=(6.8, 4.2), constrained_layout=True)
     ax.bar(mids, ns, width=0.072, color=BLUE, edgecolor="none")
     ax.axvline(6.95, color=MUTED, lw=0.8, ls=(0, (2.2, 1.8)))
-    ax.set_xlim(5.95, 8.05)
+    ax.set_xlim(5.95, 7.98)
     ax.set_xlabel("Laboratory hemoglobin, g/dL", fontsize=9)
     ax.set_ylabel("Intensive care stays", fontsize=9)
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda value, _pos: f"{int(value):,}"))
@@ -235,28 +235,29 @@ def figure_km() -> None:
     icu_a = [int(np.sum(above["hours_icu"].to_numpy(float) >= h - 1e-9)) for h in (0, 6, 12, 18, 24)]
     if icu_b[4] != 210 or icu_a[4] != 252:
         raise SystemExit(f"24-hour ICU counts {icu_b[4]} {icu_a[4]}")
-    fig, ax = plt.subplots(figsize=(6.8, 5.05))
+    if risk_b != [272, 147, 103, 85, 77] or risk_a != [334, 219, 171, 141, 123]:
+        raise SystemExit(f"risk table changed {risk_b} {risk_a}")
+    fig, ax = plt.subplots(figsize=(6.8, 5.2))
     ax.step(tb, rb, where="post", color=BLUE, lw=1.7, label="6.9 g/dL")
     ax.step(ta, ra, where="post", color=VERM, lw=1.7, label="7.0 g/dL")
     ax.set_xlim(0, 24)
+    ax.set_xticks([0, 6, 12, 18, 24])
     ax.set_ylim(0, 0.82)
-    ax.set_xlabel("Hours after the index hemoglobin", fontsize=9)
+    ax.set_xlabel("Hours after the index hemoglobin", fontsize=9, labelpad=6)
     ax.set_ylabel("Cumulative incidence", fontsize=9)
     ax.tick_params(labelsize=8)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.legend(frameon=False, fontsize=8, loc="lower right")
-    header = "          " + "   ".join(f"{h:>2} h" for h in (0, 6, 12, 18, 24))
-    def row(name, counts):
-        cells = "  ".join(f"{n:>4}" for n in counts)
-        return f"{name:<16}{cells}"
-    ax.text(
-        0.0, -0.32,
-        "Number at risk\n" + header + "\n" + row("6.9 g/dL", risk_b) + "\n" + row("7.0 g/dL", risk_a),
-        transform=ax.transAxes, ha="left", va="top", fontsize=8, color=INK, family="Arial",
-    )
-    fig.tight_layout()
-    fig.subplots_adjust(bottom=0.34)
+    blend = matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes)
+    ax.text(0.0, -0.18, "Number at risk", transform=ax.transAxes, ha="left", va="top", fontsize=8, color=INK, clip_on=False)
+    ax.text(-0.03, -0.30, "6.9 g/dL", transform=ax.transAxes, ha="right", va="center", fontsize=8, color=BLUE, clip_on=False)
+    ax.text(-0.03, -0.40, "7.0 g/dL", transform=ax.transAxes, ha="right", va="center", fontsize=8, color=VERM, clip_on=False)
+    for x, n in zip((0, 6, 12, 18, 24), risk_b):
+        ax.text(x, -0.30, str(n), transform=blend, ha="center", va="center", fontsize=8, color=INK, clip_on=False)
+    for x, n in zip((0, 6, 12, 18, 24), risk_a):
+        ax.text(x, -0.40, str(n), transform=blend, ha="center", va="center", fontsize=8, color=INK, clip_on=False)
+    fig.subplots_adjust(left=0.20, right=0.98, bottom=0.36, top=0.97)
     save(fig, "efigure2_cumulative")
     print("eFigure 2 at risk", risk_b, risk_a, "still in ICU", icu_b, icu_a)
 

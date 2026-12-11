@@ -7,12 +7,12 @@ authors:
     given-names: Zhensheng
     orcid: "https://orcid.org/0009-0009-7476-8163"
     affiliation: "Department of Hematology, Shanghai Pudong Hospital, Fudan University Pudong Medical Center"
-version: 1.0.1
+version: 1.0.2
 date-released: "2026-12-12"
 license: MIT
-doi: 10.5281/zenodo.25102896
+doi: 10.5281/zenodo.25103536
 repository-code: "https://github.com/tongyuanzhongzhi/hb70-rbc-regression-discontinuity"
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25102896
-    description: Zenodo archive of version 1.0.1
+    value: 10.5281/zenodo.25103536
+    description: Zenodo archive of version 1.0.2
