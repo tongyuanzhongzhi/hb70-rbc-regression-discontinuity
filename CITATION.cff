@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Analysis code: fuzzy regression discontinuity for intensive care red-cell transfusion at hemoglobin 7.0 g/dL"
+message: If you use this code, please cite it.
+type: software
+authors:
+  - family-names: Dai
+    given-names: Zhensheng
+    orcid: "https://orcid.org/0009-0009-7476-8163"
+    affiliation: "Department of Hematology, Shanghai Pudong Hospital, Fudan University Pudong Medical Center"
+version: 1.0.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/tongyuanzhongzhi/hb70-rbc-regression-discontinuity"

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+output/
+figures/
+*.csv
+*.parquet
+*.duckdb
+*.gz
+*.zip
+.env
+.DS_Store
